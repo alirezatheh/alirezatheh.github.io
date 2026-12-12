@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alireza Hosseini · Applied AI Engineer</title>
+  <meta name="description" content="Production AI systems, retrieval engines, and ML platforms built to scale.">
+  <meta name="author" content="Alireza Hosseini">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://alirezatheh.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f59e0b'%3EAH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Alireza Hosseini · Applied AI Engineer">
+  <meta property="og:description" content="Production AI systems, retrieval engines, and ML platforms built to scale.">
+  <meta property="og:url" content="https://alirezatheh.github.io/">
+  <meta property="og:image" content="https://alirezatheh.github.io/static/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alireza Hosseini — Applied AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alireza Hosseini · Applied AI Engineer">
+  <meta name="twitter:description" content="Production AI systems, retrieval engines, and ML platforms built to scale.">
+  <meta name="twitter:image" content="https://alirezatheh.github.io/static/images/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Iran University of Science and Technology"}, "email": "alirezatheh@gmail.com", "image": "https://alirezatheh.github.io/static/images/headshot.jpg", "jobTitle": "Applied AI Engineer", "knowsAbout": ["MCP", "Agentic AI", "RAG", "Hybrid Search", "Reranking", "LLM Evals", "Qdrant", "OpenAI", "Anthropic", "Ollama", "PyTorch", "LightGBM", "XGBoost", "scikit-learn", "TensorFlow", "Hugging Face Transformers", "SHAP", "Time-Series Forecasting", "Recommenders", "Computer Vision", "YOLO", "VAEs", "Python", "SQL", "FastAPI", "Django REST", "PostgreSQL / PostGIS", "MongoDB", "MySQL", "Redis", "SQLAlchemy", "AWS", "AWS ECS", "AWS Lambda", "AWS S3", "Azure", "Azure Container Apps", "Azure Functions", "Docker", "MLflow", "MLServer", "TF Serving", "GitHub Actions", "pytest", "OAuth 2.1"], "name": "Alireza Hosseini", "sameAs": ["https://github.com/alirezatheh", "https://linkedin.com/in/alirezatheh"], "url": "https://alirezatheh.github.io", "worksFor": {"@type": "Organization", "name": "Ceres"}}</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      root.dataset.theme = localStorage.getItem('theme') || (dark.matches ? 'dark' : 'light');
+      root.classList.add('js');
+      dark.addEventListener('change', e => {
+        if (!localStorage.getItem('theme')) root.dataset.theme = e.matches ? 'dark' : 'light';
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=6fe01b1d">
+  <script src="static/js/main.js?v=e248c626" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<button class="theme" type="button" aria-label="Toggle dark mode">
+  <span class="sun"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="moon"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+</button>
+
+<div class="layout">
+  <aside>
+    <div class="photo" style="--i:0" tabindex="0" role="img" aria-label="Portrait of Alireza Hosseini">
+      <div class="photo-in">
+        <img src="static/images/headshot-gray.jpg" alt="" width="96" height="96" draggable="false">
+        <img class="color" src="static/images/headshot.jpg" alt="" width="96" height="96" draggable="false">
+      </div>
+    </div>
+    <h1 style="--i:1"><span class="f">Alireza</span> <span class="l">Hosseini</span></h1>
+    <p class="role" style="--i:2">Applied AI Engineer</p>
+    <p class="tagline" style="--i:3">Production AI systems, retrieval engines, and ML platforms built to scale.</p>
+    <nav style="--i:4" aria-label="Sections">
+      <a href="#about" class="on"><span class="bar"></span>About</a>
+      <a href="#experience"><span class="bar"></span>Experience</a>
+      <a href="#skills"><span class="bar"></span>Skills</a>
+      <a href="#projects"><span class="bar"></span>Projects</a>
+      <a href="#oss"><span class="bar"></span>Open source</a>
+      <a href="#education"><span class="bar"></span>Education</a>
+    </nav>
+    <div class="social" style="--i:5">
+      <a href="https://github.com/alirezatheh" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <a href="https://linkedin.com/in/alirezatheh" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="mailto:alirezatheh@gmail.com" aria-label="Email"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      <a class="cv" href="files/resume.pdf" data-pdf><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Résumé</a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section id="about" class="about">
+      <h2 class="label">About</h2>
+      <p data-reveal>I focus on taking AI from prototype to durable production: clean software architecture, automated evaluation suites, cost-efficient cloud compute, and outcomes tied to real business metrics. At <strong>Ceres</strong>, I work across a 16-service supply-chain platform spanning <strong>175M+ rows</strong>, owning retrieval, agentic tooling, forecasting, and GPU infrastructure end to end.</p>
+      <p data-reveal style="--d:80ms">Earlier, I deployed real-time factory vision and quality-prediction models at <strong>Nestlé</strong>, and spent 3+ years at <strong>Bookapo</strong> leading backend engineering and shipping recommendation and retention ML that helped double the platform to <strong>400K users</strong>.</p>
+      <div class="kpis">
+        <div class="kpi" data-reveal style="--d:0ms">
+          <div class="v" data-count="8"><span>8</span><i>+</i></div>
+          <div class="k">years in ML &amp; backend</div>
+        </div>
+        <div class="kpi" data-reveal style="--d:90ms">
+          <div class="v" data-count="10.6"><span>10.6</span><i>%</i></div>
+          <div class="k">forecast error cut</div>
+        </div>
+        <div class="kpi" data-reveal style="--d:180ms">
+          <div class="v" data-count="98">~<span>98</span><i>%</i></div>
+          <div class="k">GPU compute spend cut</div>
+        </div>
+        <div class="kpi" data-reveal style="--d:270ms">
+          <div class="v" data-count="400"><span>400</span><i>K</i></div>
+          <div class="k">consumer users scaled</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="label">Experience</h2>
+      <div class="timeline">
+        <div class="rail" aria-hidden="true"></div>
+        <article class="job" data-reveal>
+          <div class="when">May 2024 – Present</div>
+          <div>
+            <h3>Applied AI Engineer · <a class="co" href="https://cerestech.co" target="_blank" rel="noopener noreferrer">Ceres ↗</a></h3>
+            <div class="meta">Austin, United States · Remote</div><p class="ctx">Enterprise AI supply-chain and commodity intelligence platform (16 services, 175M+ rows).</p>
+            <ul>
+              <li>Cut enterprise forecast error up to <strong>10.6%</strong> (<strong>~$8–12M/yr</strong> est. savings on <strong>$515M</strong> volume) and sped training <strong>8×</strong> by shipping a LightGBM and PyTorch forecasting platform on MLflow.</li>
+              <li>Built a 10-tool MCP gateway exposing <strong>20.8M+</strong> supply-chain time series to Claude and ChatGPT, with rotating OAuth 2.1 PKCE auth, sandboxed files, and async telemetry.</li>
+              <li>Cut PR CI runtime up to <strong>75%</strong> and lifted coverage from <strong>62–79%</strong> to <strong>100%</strong> (<strong>10.5K</strong> tests) via AST-based pytest selection in GitHub Actions and a multi-agent coding harness.</li>
+              <li>Hit <strong>85.1%</strong> Top-5 and <strong>94.8%</strong> Top-10 recall (<strong>0.627</strong> MRR) on a 316-query eval suite with a BGE-M3/Qdrant hybrid search and RAG engine featuring incremental indexing and custom reranking.</li>
+              <li>Cut GPU compute spend <strong>~98%</strong> (~2h/wk on-demand vs. 24/7) by architecting an event-driven Docker A100 runner with 100GB snapshots across AWS ECS/Lambda and Azure Container Apps.</li>
+              <li>Co-architected a 16-service FastAPI/SQLAlchemy platform (<strong>175M+</strong> PostgreSQL/PostGIS rows, MongoDB, 253 GIS feeds), ingesting <strong>1M+</strong> versioned records in <strong>~7s</strong> and accelerating planning queries <strong>3×</strong>.</li>
+              <li>Automated taxonomy classification across <strong>58K+</strong> categories using Sentence Transformers, HDBSCAN, GPT-4o, and Ollama to power news-sentiment and time-series correlation signals.</li>
+            </ul>
+            <div class="pills"><span>Python</span><span>PyTorch</span><span>LightGBM</span><span>MCP</span><span>Qdrant</span><span>FastAPI</span><span>AWS &amp; Azure</span></div>
+          </div>
+        </article>
+        <article class="job" data-reveal>
+          <div class="when">Jul 2022 – Mar 2024</div>
+          <div>
+            <h3>Data Scientist · <a class="co" href="https://www.nestle.com" target="_blank" rel="noopener noreferrer">Nestlé ↗</a></h3>
+            <div class="meta">Tehran, Iran · Remote</div><p class="ctx">Global food and beverage manufacturer — production ML across nutrition and beverage lines.</p>
+            <ul>
+              <li>Reduced routine lab testing across 10+ nutrition and beverage lines (<strong>37K+</strong> tons/yr) with SHAP-guided scikit-learn quality models (<strong>91–97%</strong> accuracy) on MLServer.</li>
+              <li>Reached <strong>≥97%</strong> defect recall at <strong>78–85%</strong> precision across 10+ packaging classes (<strong>~10K</strong> images) with real-time YOLO and ResNet-VAE novelty detection on TensorFlow Serving.</li>
+              <li>Achieved <strong>96.7%</strong> face verification and <strong>97.8%</strong> anti-spoofing liveness at <strong>20ms</strong> latency using YOLOv8, VGGFace, and a temporal transformer for factory-lab access.</li>
+            </ul>
+            <div class="pills"><span>TensorFlow</span><span>scikit-learn</span><span>YOLO</span><span>VAEs</span><span>SHAP</span><span>MLServer</span></div>
+          </div>
+        </article>
+        <article class="job" data-reveal>
+          <div class="when">Nov 2018 – Jun 2022</div>
+          <div>
+            <h3>Machine Learning Engineer · <a class="co" href="https://bookapo.com" target="_blank" rel="noopener noreferrer">Bookapo ↗</a></h3>
+            <div class="meta">Tehran, Iran</div><p class="ctx">Persian e-book and audiobook subscription platform scaled to 400K users.</p>
+            <ul>
+              <li>Helped double users to <strong>400K</strong> and lift overall renewal <strong>2×</strong> via a Bayesian GMM segmentation SDK and real-time A/B-tested retention campaigns.</li>
+              <li>Lifted CTR <strong>3.75×</strong> to <strong>15%</strong> and renewal <strong>+10pp</strong> to <strong>62%</strong> in recommender A/B tests with a Two-Tower LSTM model, plus a semi-supervised XGBoost discount model (<strong>+10%</strong> win-back).</li>
+              <li>Enabled self-serve marketing analytics by building a schema-augmented NL-to-SQL generator on local GPT-Neo and GPT-J over a read-only SQL mirror.</li>
+              <li>Led a 5-engineer backend team to lift user conversion <strong>20%</strong> by modernizing the platform with a versioned Django REST API, Redis caching, and a redesigned MySQL schema.</li>
+              <li>Cut mobile app memory usage <strong>80%</strong> via media-pipeline optimization, raising crash-free sessions to <strong>97%</strong> and scaling the iOS release to <strong>100K+</strong> users.</li>
+              <li>Fine-tuned ParsBERT on <strong>5K</strong> user reviews (<strong>86%</strong> F1) for automated content moderation and sentiment features powering user-behavior clustering.</li>
+              <li>Created a graph-based Persian keyphrase extractor (TextRank, TopicRank, MultipartiteRank) to auto-tag books and articles, improving catalog discovery and search retrieval.</li>
+            </ul>
+            <div class="pills"><span>Python</span><span>XGBoost</span><span>Transformers</span><span>Bayesian GMM</span><span>Django REST</span><span>MySQL</span><span>Redis</span></div>
+          </div>
+        </article>
+        <article class="job" data-reveal>
+          <div class="when">Jun 2017 – Feb 2018</div>
+          <div>
+            <h3>Software Engineer · <a class="co" href="https://bale.ai" target="_blank" rel="noopener noreferrer">Bale Messenger ↗</a></h3>
+            <div class="meta">Tehran, Iran</div>
+            <ul>
+              <li>Expanded Appium UI test coverage from <strong>40%</strong> to <strong>95%</strong> and built an Android/iOS CI pipeline cutting test runtime <strong>50%</strong>.</li>
+            </ul>
+            <div class="pills"><span>Appium</span><span>CI/CD</span><span>TDD</span><span>Android &amp; iOS</span></div>
+          </div>
+        </article>
+        <article class="job" data-reveal>
+          <div class="when">May 2016 – Dec 2016</div>
+          <div>
+            <h3>Software Engineer · <span class="co">Irsapardaz Pasargad</span></h3>
+            <div class="meta">Tehran, Iran</div>
+            <ul>
+              <li>Cut dealership API latency <strong>30%</strong> via Django REST Framework refactoring and scaled active listings <strong>400%</strong> to <strong>25K</strong> via crawler upgrades.</li>
+            </ul>
+            <div class="pills"><span>Django REST Framework</span><span>Web Crawling</span></div>
+          </div>
+        </article>
+      </div>
+      <a class="more" href="files/resume.pdf" data-pdf>View full résumé <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </section>
+
+    <section id="skills">
+      <h2 class="label">Skills</h2>
+      <div class="skills">
+        <div class="row" data-reveal style="--d:0ms">
+          <div class="when">AI &amp; LLMs</div>
+          <div class="pills"><span>MCP</span><span>Agentic AI</span><span>RAG</span><span>Hybrid Search</span><span>Reranking</span><span>LLM Evals</span><span>Qdrant</span><span>OpenAI</span><span>Anthropic</span><span>Ollama</span></div>
+        </div>
+        <div class="row" data-reveal style="--d:70ms">
+          <div class="when">ML &amp; Vision</div>
+          <div class="pills"><span>PyTorch</span><span>LightGBM</span><span>XGBoost</span><span>scikit-learn</span><span>TensorFlow</span><span>Hugging Face Transformers</span><span>SHAP</span><span>Time-Series Forecasting</span><span>Recommenders</span><span>Computer Vision</span><span>YOLO</span><span>VAEs</span></div>
+        </div>
+        <div class="row" data-reveal style="--d:140ms">
+          <div class="when">Backend &amp; Data</div>
+          <div class="pills"><span>Python</span><span>SQL</span><span>FastAPI</span><span>Django REST</span><span>PostgreSQL / PostGIS</span><span>MongoDB</span><span>MySQL</span><span>Redis</span><span>SQLAlchemy</span></div>
+        </div>
+        <div class="row" data-reveal style="--d:210ms">
+          <div class="when">Cloud &amp; MLOps</div>
+          <div class="pills"><span>AWS (ECS, Lambda, S3)</span><span>Azure (Container Apps, Functions)</span><span>Docker</span><span>MLflow</span><span>MLServer</span><span>TF Serving</span><span>GitHub Actions</span><span>pytest</span><span>OAuth 2.1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="label">Projects</h2>
+      <div class="projects">
+        <a class="proj feat" href="https://github.com/alirezatheh/perke" target="_blank" rel="noopener noreferrer" data-reveal style="--d:0ms">
+          <h3>Perke <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></h3>
+          <p>Open-source Python library for unsupervised Persian keyphrase extraction, featuring a modular extraction pipeline, CLI, and native RTL graph visualizations.</p>
+          <div class="pills"><span>Python</span><span>NLP</span><span>NetworkX</span></div>
+          <div class="foot">
+            <span class="repo">alirezatheh/perke</span>
+            <span class="stats"><span class="pmeta">PyPI v0.5 · 100% coverage</span><span class="stars">★ 74</span></span>
+          </div>
+        </a>
+        <a class="proj" href="https://github.com/alirezatheh/pypi-auto-publish" target="_blank" rel="noopener noreferrer" data-reveal style="--d:90ms">
+          <h3>PyPI Auto Publish <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></h3>
+          <p>GitHub Action that builds and publishes PEP 518 Python packages (Setuptools, Flit, Poetry) to PyPI whenever the local package version advances.</p>
+          <div class="pills"><span>GitHub Actions</span><span>CI/CD</span><span>PyPI</span></div>
+          <div class="foot">
+            <span class="repo">alirezatheh/pypi-auto-publish</span>
+          </div>
+        </a>
+      </div>
+      <a class="more" href="https://github.com/alirezatheh?tab=repositories" target="_blank" rel="noopener noreferrer">View all repositories on GitHub <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </section>
+
+    <section id="oss">
+      <h2 class="label">Open source</h2>
+      <div class="oss">
+        <a href="https://github.com/embeddings-benchmark/mteb/pulls?q=is%3Apr+author%3Aalirezatheh+is%3Amerged" target="_blank" rel="noopener noreferrer" data-reveal style="--d:0ms">
+          <b>mteb</b>
+          <span class="n">1 merged PR ↗</span>
+          <span>Massive Text Embedding Benchmark for evaluating text embedding models across retrieval and NLP tasks — added SadeemQuestionRetrieval.v2 with a deduplicated retrieval corpus.</span>
+        </a>
+        <a href="https://github.com/ericmjl/nxviz/pulls?q=is%3Apr+author%3Aalirezatheh+is%3Amerged" target="_blank" rel="noopener noreferrer" data-reveal style="--d:80ms">
+          <b>nxviz</b>
+          <span class="n">5 merged PRs ↗</span>
+          <span>Composable and rational network visualizations in matplotlib — added edge direction by source or target node color, and more.</span>
+        </a>
+        <a href="https://github.com/ewels/rich-click/pulls?q=is%3Apr+author%3Aalirezatheh+is%3Amerged" target="_blank" rel="noopener noreferrer" data-reveal style="--d:160ms">
+          <b>rich-click</b>
+          <span class="n">1 merged PR ↗</span>
+          <span>A shim around Click that formats CLI help output with Rich — fixed CLI argument formatting bugs and improved Click argument handling.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="label">Education & Honors</h2>
+      <div class="edu">
+        <div class="row" data-reveal>
+          <div class="when">Sep 2020 – Jun 2021</div>
+          <div><b>M.Sc. in Artificial Intelligence (Coursework Completed)</b> · Iran University of Science and Technology<p>Coursework: Deep Learning, Natural Language Processing, Machine Learning, and Statistical Pattern Recognition</p></div>
+        </div>
+        <div class="row" data-reveal>
+          <div class="when">Sep 2014 – Feb 2020</div>
+          <div><b>B.Sc. in Computer Engineering (AI Concentration)</b> · Iran University of Science and Technology<p>Thesis: Graph-based Persian keyphrase extraction — open-sourced as <a href="https://github.com/alirezatheh/perke" target="_blank" rel="noopener noreferrer">Perke (74 stars, PyPI) ↗</a></p></div>
+        </div>
+        <div class="subhead" data-reveal>Honors</div>
+        <div class="row" data-reveal style="--d:70ms">
+          <div class="when">2018</div>
+          <div><b>Third Place in Senior League</b> · Chillin Wars 2017<p>Artificial Intelligence Competition</p></div>
+        </div>
+        <div class="row" data-reveal style="--d:140ms">
+          <div class="when">2017</div>
+          <div><b>First Place</b> · IUST ACM 2017<p>Local Collegiate Programming Contest</p></div>
+        </div>
+        <div class="row" data-reveal style="--d:210ms">
+          <div class="when">2015</div>
+          <div><b>Third Place</b> · IUST ACM 2015<p>Local Collegiate Programming Contest</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© Alireza Hosseini</span>
+      <div class="foot-links">
+        <button class="copy-email" type="button" data-copy="alirezatheh@gmail.com" aria-label="Copy email address alirezatheh@gmail.com">
+          <span class="ic-copy"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></span><span class="ic-done"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="copy-label">alirezatheh@gmail.com</span>
+        </button>
+        <a href="https://linkedin.com/in/alirezatheh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/alirezatheh" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="files/resume.pdf" data-pdf>Résumé</a>
+      </div>
+      <span class="sr-only" aria-live="polite" data-copy-status></span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
