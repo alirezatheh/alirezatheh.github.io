@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running only affected pytest tests: a mutation benchmark on 5 repos · Alireza Hosseini</title>
+  <meta name="description" content="pytest-astgraph runs only the tests a change can affect. I injected 200 bugs into 5 Python repos to check that it never skips a failing test.">
+  <meta name="author" content="Alireza Hosseini">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://alirezatheh.github.io/blog/mutation-testing-a-test-selector/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f59e0b'%3EAH%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="Alireza Hosseini" href="https://alirezatheh.github.io/feed.xml">
+  <meta property="og:site_name" content="Alireza Hosseini">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Running only affected pytest tests: a mutation benchmark on 5 repos">
+  <meta property="og:description" content="pytest-astgraph runs only the tests a change can affect. I injected 200 bugs into 5 Python repos to check that it never skips a failing test.">
+  <meta property="og:url" content="https://alirezatheh.github.io/blog/mutation-testing-a-test-selector/">
+  <meta property="og:image" content="https://alirezatheh.github.io/static/images/blog/astgraph-social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="pytest-astgraph card: an explain path from a changed source file through pytest fixtures to the selected test">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-14">
+  <meta property="article:author" content="Alireza Hosseini">
+  <meta property="article:tag" content="Python">
+  <meta property="article:tag" content="pytest">
+  <meta property="article:tag" content="Testing">
+  <meta property="article:tag" content="Open Source">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Running only affected pytest tests: a mutation benchmark on 5 repos">
+  <meta name="twitter:description" content="pytest-astgraph runs only the tests a change can affect. I injected 200 bugs into 5 Python repos to check that it never skips a failing test.">
+  <meta name="twitter:image" content="https://alirezatheh.github.io/static/images/blog/astgraph-social.png">
+  <meta name="twitter:image:alt" content="pytest-astgraph card: an explain path from a changed source file through pytest fixtures to the selected test">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Alireza Hosseini", "url": "https://alirezatheh.github.io"}, "dateModified": "2026-12-14", "datePublished": "2026-12-14", "description": "pytest-astgraph runs only the tests a change can affect. I injected 200 bugs into 5 Python repos to check that it never skips a failing test.", "headline": "Running only affected pytest tests: a mutation benchmark on 5 repos", "image": "https://alirezatheh.github.io/static/images/blog/astgraph-social.png", "inLanguage": "en", "keywords": ["Python", "pytest", "Testing", "Open Source"], "mainEntityOfPage": "https://alirezatheh.github.io/blog/mutation-testing-a-test-selector/", "publisher": {"@type": "Person", "name": "Alireza Hosseini", "url": "https://alirezatheh.github.io"}, "url": "https://alirezatheh.github.io/blog/mutation-testing-a-test-selector/"}</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      root.dataset.theme = localStorage.getItem('theme') || (dark.matches ? 'dark' : 'light');
+      root.classList.add('js');
+      dark.addEventListener('change', e => {
+        if (!localStorage.getItem('theme')) root.dataset.theme = e.matches ? 'dark' : 'light';
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css?v=5223957b">
+  <script src="/static/js/main.js?v=738eda07" defer></script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<button class="theme" type="button" aria-label="Toggle dark mode">
+  <span class="sun"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="moon"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+</button>
+
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="f">Alireza</span> <span class="l">Hosseini</span></a>
+    <nav class="top-links" aria-label="Site">
+      <a href="/blog/">Writing</a>
+      <a href="/#projects">Projects</a>
+      <a href="/files/resume.pdf" data-pdf>Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post-head">
+        <a class="back" href="/blog/"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg> All writing</a>
+        <div class="post-meta"><time datetime="2026-12-14">Dec 14, 2026</time> · 6 min read</div>
+        <h1>Running only affected pytest tests: a mutation benchmark on 5 repos</h1>
+        <p class="lede">A test selector is only useful if it never skips a test that would have failed. Here is how I measured that for pytest-astgraph on boltons, werkzeug, rich, click and starlette, including the 7 failing tests it missed.</p>
+        <div class="pills"><span>Python</span><span>pytest</span><span>Testing</span><span>Open Source</span></div>
+      </header>
+      <div class="prose">
+        <p>Test selection tools all make the same promise: change some code, run only the tests that can be affected, and get the same answer as the full suite in a fraction of the time. The second half of that promise is easy to measure. The first half, <em>the same answer</em>, is the one that matters, and it is the one almost nobody publishes numbers for.</p>
+<p>I built <a href="https://github.com/alirezatheh/pytest-astgraph">pytest-astgraph</a>, a pytest plugin that picks tests by reading the code instead of recording coverage. Before telling anyone to trust it, I wanted a benchmark that could catch it lying. This post is about that benchmark: how it works, what it found, and the 7 failing tests my tool did not select.</p>
+<h2 id="what-pytest-astgraph-does">What pytest-astgraph does</h2>
+<p>There are two families of test-impact tools for Python:</p>
+<ul>
+<li><strong>Coverage-based</strong> tools such as <a href="https://github.com/tarpas/pytest-testmon">pytest-testmon</a> record which code each test executes. They are precise, but they need that recording to exist and stay fresh. On a cold CI runner or a new git worktree, there is nothing to read.</li>
+<li><strong>Static</strong> tools such as <a href="https://github.com/promptromp/pytest-impacted">pytest-impacted</a> and <a href="https://github.com/alexpasmantier/snob">snob</a> read the import graph. They need nothing, but they stop at "this test file imports that module", so they select whole test files.</li>
+</ul>
+<p>pytest-astgraph is static, but it builds one graph out of Python imports <em>and</em> pytest fixtures: <code>conftest.py</code> scoping, <code>autouse</code> fixtures, fixture chains, <code>usefixtures</code>, indirect parametrization and <code>pytest_plugins</code>. That lets it select individual test functions, and explain each choice:</p>
+<pre><code class="language-text">tests/test_orders.py::test_checkout:
+  src/billing/tax.py --(imports: calc_tax)--&gt; src/billing/checkout.py
+  --(fixture_imports: Cart)--&gt; tests/conftest.py::base_cart
+  --(fixture_param: base_cart)--&gt; tests/conftest.py::cart_service
+  --(fixture: cart_service)--&gt; tests/test_orders.py::test_checkout
+</code></pre>
+<p>When it cannot reason about a change, for example a change to <code>pyproject.toml</code>, a root <code>conftest.py</code> with hooks, or a data file inside a package, it runs the full suite and says why.</p>
+<h2 id="why-commit-history-is-a-bad-benchmark">Why commit history is a bad benchmark</h2>
+<p>The obvious benchmark is to replay real commits and check whether the selected tests would have caught the bugs. It does not work well:</p>
+<ul>
+<li>Most commits do not break anything, so there is no ground truth to compare with.</li>
+<li>The commits that did break something were usually fixed before merge, so history barely contains them.</li>
+<li>When a test fails in a replay, you cannot tell whether the change broke it or the test is flaky.</li>
+</ul>
+<p>What I needed was a large set of changes where I <em>know</em> exactly which tests fail.</p>
+<h2 id="mutation-testing-as-ground-truth">Mutation testing as ground truth</h2>
+<p>So I made the bugs myself. For each repository, <a href="https://github.com/alirezatheh/pytest-astgraph/blob/main/benchmarks/mutation_benchmark.py"><code>mutation_benchmark.py</code></a> does this:</p>
+<ol>
+<li>Pick a random function in the library code (not in the tests) and insert <code>raise RuntimeError</code> as its first statement.</li>
+<li>Run the <strong>full</strong> test suite. Every test that newly fails is a test that <em>must</em> be selected.</li>
+<li>Re-run each failing test on its own. If it passes alone, its failure came from state leaked by an earlier test, so it is excluded.</li>
+<li>Ask pytest-astgraph which tests to run for that one changed file, and check that every failing test is among them.</li>
+</ol>
+<p>Mutants that no test catches are skipped, because there is nothing to select. Each repository got 40 caught mutants, with seed 0, default pytest options and no doctests.</p>
+<p>A fair objection is that <code>raise RuntimeError</code> is a crude bug. Real bugs are subtle and only fail a few tests. But a static selector does not look at <em>what</em> changed, only <em>where</em>. Whatever the bug, the tests that can fail are a subset of the tests that reach the changed function. A mutant that makes every one of those tests fail is the strictest version of the question "did you select everything that reaches this code?".</p>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th style="text-align: right;">Tests</th>
+<th style="text-align: center;">Mutants with every failing test selected</th>
+<th style="text-align: right;">Failing tests missed</th>
+<th style="text-align: right;">Test time skipped</th>
+<th style="text-align: right;">Skipped at file level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/mahmoud/boltons">boltons</a></td>
+<td style="text-align: right;">621</td>
+<td style="text-align: center;">40/40</td>
+<td style="text-align: right;">0 of 235</td>
+<td style="text-align: right;"><strong>93.9%</strong></td>
+<td style="text-align: right;">93.8%</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pallets/werkzeug">werkzeug</a></td>
+<td style="text-align: right;">1,016</td>
+<td style="text-align: center;">36/40</td>
+<td style="text-align: right;">6 of 429</td>
+<td style="text-align: right;"><strong>71.3%</strong></td>
+<td style="text-align: right;">21.0%</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Textualize/rich">rich</a></td>
+<td style="text-align: right;">981</td>
+<td style="text-align: center;">40/40</td>
+<td style="text-align: right;">0 of 481</td>
+<td style="text-align: right;"><strong>28.3%</strong></td>
+<td style="text-align: right;">28.1%</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pallets/click">click</a></td>
+<td style="text-align: right;">2,707</td>
+<td style="text-align: center;">39/40</td>
+<td style="text-align: right;">1 of 6,995</td>
+<td style="text-align: right;"><strong>17.3%</strong></td>
+<td style="text-align: right;">1.4%</td>
+</tr>
+<tr>
+<td><a href="https://github.com/encode/starlette">starlette</a></td>
+<td style="text-align: right;">1,425</td>
+<td style="text-align: center;">40/40</td>
+<td style="text-align: right;">0 of 2,720</td>
+<td style="text-align: right;"><strong>11.4%</strong></td>
+<td style="text-align: right;">10.2%</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<p><img alt="Share of test time skipped per change by pytest-astgraph, at test-function and test-file level, on five open-source repositories" src="/static/images/blog/astgraph-benchmark.png" /></p>
+<figcaption>Mean share of test time skipped per change, at test-function level and rounded up to whole test files.</figcaption>
+</figure>
+<p>In plain numbers:</p>
+<ul>
+<li><strong>All 200 mutants were detected.</strong> For every one, at least one failing test was selected, so CI would still have gone red.</li>
+<li><strong>195 of 200 had every failing test selected.</strong> Across all mutants, 7 of 10,860 failing tests were missed.</li>
+<li><strong>Building the graph takes 150 to 330 ms</strong>, so there is nothing to cache or keep fresh.</li>
+</ul>
+<p>The last two columns show why function-level selection matters. On boltons and rich, function-level and file-level selection skip about the same time. On werkzeug, function level skips 71% of test time and file level skips 21%. werkzeug's test time sits in a handful of slow tests, such as <code>test_long_build</code> in <code>tests/test_routing.py</code>. A file-level tool has to run all of <code>test_routing.py</code> whenever routing changes. A function-level tool can skip the slow test when the change cannot reach it. Click shows the same effect: 17% against 1%.</p>
+<h2 id="the-7-tests-it-missed-and-why">The 7 tests it missed, and why</h2>
+<p>Publishing misses is the point of the exercise, so here they are. They fall into two cases that static analysis cannot see:</p>
+<ul>
+<li><strong>Code run in a subprocess (6 of 7).</strong> werkzeug's reloader and live-server tests, and click's test that runs <code>python -bb</code>, start a new interpreter. The code they exercise is not reachable through imports, so nothing connects those tests to the changed function.</li>
+<li><strong>Import-time failures through a package <code>__init__</code> (1 of 7).</strong> When a module breaks at import time, every test that imports its package fails, even tests that never use that module. In werkzeug, <code>tests/test_security.py</code> failed to collect. pytest-astgraph deliberately does not link every package import to every submodule, because then almost every change would select the whole suite. The broken import is still caught by the tests that actually use the module.</li>
+</ul>
+<p>In both cases the mutant itself was still detected. What was missed were extra failing tests, not the bug.</p>
+<h2 id="the-bug-the-benchmark-found-in-my-tool">The bug the benchmark found in my tool</h2>
+<p>I later ran the same benchmark on <a href="https://github.com/sphinx-doc/sphinx">Sphinx</a>. One mutant, in <code>strip_doctest_flags</code> in <code>sphinx/transforms/post_transforms/code.py</code>, made 41 tests fail. pytest-astgraph selected none of them.</p>
+<p>The reason: Sphinx never imports that module directly. It lists its built-in extensions as strings, in a <code>builtin_extensions</code> tuple in <code>sphinx/application.py</code>, and loads them by name at runtime. To an import graph, the module looked unused.</p>
+<p>The fix, released in 0.1.1, treats a string constant that exactly matches a module name in the project as a dynamic import. After the fix, 8 of 8 Sphinx mutants had every failing test selected. The honest footnote is that most Sphinx changes now select the full suite, which is correct. Sphinx is tightly coupled, and a tool that skipped those tests would be wrong.</p>
+<p>That is the whole argument for a benchmark like this. I would not have found this bug by reading my own code.</p>
+<h2 id="where-it-saves-little">Where it saves little</h2>
+<p>The savings depend on how coupled a library is. In starlette, almost every test goes through <code>TestClient</code>, which imports most of the framework. When static analysis cannot prove a test is unaffected, pytest-astgraph runs it, so it skips only 11% of starlette's test time. I would rather publish that number than pick five repositories that make the chart look good.</p>
+<h2 id="try-it-or-check-my-numbers">Try it, or check my numbers</h2>
+<pre><code class="language-bash">pip install pytest-astgraph
+pytest --astgraph --astgraph-diff origin/main --astgraph-explain
+</code></pre>
+<p>To reproduce a row of the table, clone the repository, install its test dependencies, and run:</p>
+<pre><code class="language-bash">python benchmarks/mutation_benchmark.py --repo path/to/werkzeug \
+  --package src/werkzeug --mutants 40 --seed 0
+</code></pre>
+<p>If you run it on your own project, I would like to see the results, especially the misses. Issues and numbers are welcome on <a href="https://github.com/alirezatheh/pytest-astgraph">GitHub</a>.</p>
+      </div>
+      <div class="author">
+        <img src="/static/images/headshot-gray.jpg" alt="" width="56" height="56">
+        <div>
+          <b>Alireza Hosseini</b>
+          <p>Senior Applied AI Engineer. Forecasting, LLM and ML systems in production, from supply-chain planning to payment fraud.</p>
+          <p class="author-links">
+            <a href="https://github.com/alirezatheh" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/alirezatheh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:alirezatheh@gmail.com">Email</a>
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>© Alireza Hosseini</span>
+    <div class="foot-links">
+      <a href="/feed.xml">RSS</a>
+      <a href="https://linkedin.com/in/alirezatheh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/alirezatheh" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

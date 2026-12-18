@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing · Alireza Hosseini</title>
+  <meta name="description" content="Writing by Alireza Hosseini on open-source tools, testing, and NLP.">
+  <meta name="author" content="Alireza Hosseini">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://alirezatheh.github.io/blog/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f59e0b'%3EAH%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="Alireza Hosseini" href="https://alirezatheh.github.io/feed.xml">
+  <meta property="og:site_name" content="Alireza Hosseini">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Writing · Alireza Hosseini">
+  <meta property="og:description" content="Writing by Alireza Hosseini on open-source tools, testing, and NLP.">
+  <meta property="og:url" content="https://alirezatheh.github.io/blog/">
+  <meta property="og:image" content="https://alirezatheh.github.io/static/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      root.dataset.theme = localStorage.getItem('theme') || (dark.matches ? 'dark' : 'light');
+      root.classList.add('js');
+      dark.addEventListener('change', e => {
+        if (!localStorage.getItem('theme')) root.dataset.theme = e.matches ? 'dark' : 'light';
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css?v=5223957b">
+  <script src="/static/js/main.js?v=738eda07" defer></script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<button class="theme" type="button" aria-label="Toggle dark mode">
+  <span class="sun"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="moon"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+</button>
+
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="f">Alireza</span> <span class="l">Hosseini</span></a>
+    <nav class="top-links" aria-label="Site">
+      <a href="/blog/">Writing</a>
+      <a href="/#projects">Projects</a>
+      <a href="/files/resume.pdf" data-pdf>Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="post-head">
+      <h1>Writing</h1>
+      <p class="lede">Notes on the open-source tools I build: how they work, how I measure them, and where they fall short.</p>
+    </header>
+    <ul class="post-list">
+      <li>
+        <a href="/blog/mutation-testing-a-test-selector/">
+          <span class="post-meta"><time datetime="2026-12-14">Dec 14, 2026</time> · 6 min read</span>
+          <h2>Running only affected pytest tests: a mutation benchmark on 5 repos <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></h2>
+          <p>A test selector is only useful if it never skips a test that would have failed. Here is how I measured that for pytest-astgraph on boltons, werkzeug, rich, click and starlette, including the 7 failing tests it missed.</p>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/how-perke-finds-keyphrases-in-persian/">
+          <span class="post-meta"><time datetime="2026-12-14">Dec 14, 2026</time> · 8 min read</span>
+          <h2>How perke extracts keyphrases from Persian text in Python <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></h2>
+          <p>A walk through perke, my open-source library for unsupervised Persian keyphrase extraction. It covers what makes Persian hard, how five graph-based models rank phrases, real output on a sample paragraph, and how it draws right-to-left charts.</p>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    <span>© Alireza Hosseini</span>
+    <div class="foot-links">
+      <a href="/feed.xml">RSS</a>
+      <a href="https://linkedin.com/in/alirezatheh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/alirezatheh" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

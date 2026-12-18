@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How perke extracts keyphrases from Persian text in Python · Alireza Hosseini</title>
+  <meta name="description" content="How perke, an open-source Python library, extracts keyphrases from Persian text: Ezafe-aware tagging, five graph-based models and real output.">
+  <meta name="author" content="Alireza Hosseini">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://alirezatheh.github.io/blog/how-perke-finds-keyphrases-in-persian/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f59e0b'%3EAH%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="Alireza Hosseini" href="https://alirezatheh.github.io/feed.xml">
+  <meta property="og:site_name" content="Alireza Hosseini">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How perke extracts keyphrases from Persian text in Python">
+  <meta property="og:description" content="How perke, an open-source Python library, extracts keyphrases from Persian text: Ezafe-aware tagging, five graph-based models and real output.">
+  <meta property="og:url" content="https://alirezatheh.github.io/blog/how-perke-finds-keyphrases-in-persian/">
+  <meta property="og:image" content="https://alirezatheh.github.io/static/images/blog/perke-social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="perke card: MultipartiteRank&#39;s top five Persian keyphrases with their scores">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-14">
+  <meta property="article:author" content="Alireza Hosseini">
+  <meta property="article:tag" content="Python">
+  <meta property="article:tag" content="NLP">
+  <meta property="article:tag" content="Persian">
+  <meta property="article:tag" content="Open Source">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How perke extracts keyphrases from Persian text in Python">
+  <meta name="twitter:description" content="How perke, an open-source Python library, extracts keyphrases from Persian text: Ezafe-aware tagging, five graph-based models and real output.">
+  <meta name="twitter:image" content="https://alirezatheh.github.io/static/images/blog/perke-social.png">
+  <meta name="twitter:image:alt" content="perke card: MultipartiteRank&#39;s top five Persian keyphrases with their scores">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Alireza Hosseini", "url": "https://alirezatheh.github.io"}, "dateModified": "2026-12-14", "datePublished": "2026-12-14", "description": "How perke, an open-source Python library, extracts keyphrases from Persian text: Ezafe-aware tagging, five graph-based models and real output.", "headline": "How perke extracts keyphrases from Persian text in Python", "image": "https://alirezatheh.github.io/static/images/blog/perke-social.png", "inLanguage": "en", "keywords": ["Python", "NLP", "Persian", "Open Source"], "mainEntityOfPage": "https://alirezatheh.github.io/blog/how-perke-finds-keyphrases-in-persian/", "publisher": {"@type": "Person", "name": "Alireza Hosseini", "url": "https://alirezatheh.github.io"}, "url": "https://alirezatheh.github.io/blog/how-perke-finds-keyphrases-in-persian/"}</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      root.dataset.theme = localStorage.getItem('theme') || (dark.matches ? 'dark' : 'light');
+      root.classList.add('js');
+      dark.addEventListener('change', e => {
+        if (!localStorage.getItem('theme')) root.dataset.theme = e.matches ? 'dark' : 'light';
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css?v=5223957b">
+  <script src="/static/js/main.js?v=738eda07" defer></script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<button class="theme" type="button" aria-label="Toggle dark mode">
+  <span class="sun"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="moon"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+</button>
+
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="f">Alireza</span> <span class="l">Hosseini</span></a>
+    <nav class="top-links" aria-label="Site">
+      <a href="/blog/">Writing</a>
+      <a href="/#projects">Projects</a>
+      <a href="/files/resume.pdf" data-pdf>Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post-head">
+        <a class="back" href="/blog/"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg> All writing</a>
+        <div class="post-meta"><time datetime="2026-12-14">Dec 14, 2026</time> · 8 min read</div>
+        <h1>How perke extracts keyphrases from Persian text in Python</h1>
+        <p class="lede">A walk through perke, my open-source library for unsupervised Persian keyphrase extraction. It covers what makes Persian hard, how five graph-based models rank phrases, real output on a sample paragraph, and how it draws right-to-left charts.</p>
+        <div class="pills"><span>Python</span><span>NLP</span><span>Persian</span><span>Open Source</span></div>
+      </header>
+      <div class="prose">
+        <p>Give a program a page of text and ask it for the five phrases that best describe it. That is keyphrase extraction. It is how documents get tagged, how search indexes pick what to boost, and how you skim a pile of articles without reading them.</p>
+<p>For English there are plenty of tools. For Persian there were few, and most assumed English-style text. I wrote <a href="https://github.com/alirezatheh/perke">perke</a> to fill that gap, first as my bachelor's thesis and later as a maintained library on PyPI. This post explains how it works, using real output from the current version.</p>
+<h2 id="why-unsupervised-and-why-graphs">Why unsupervised, and why graphs</h2>
+<p>Supervised extractors learn from documents that humans have labeled with keyphrases. Labeled Persian data is scarce, so perke uses <strong>unsupervised, graph-based</strong> methods instead. They need no training data. Their idea is simple: a word is important if it appears near other important words. You build a graph of words or phrases, connect the ones that occur close together, and rank the nodes with PageRank, the same algorithm that once ranked web pages.</p>
+<h2 id="what-makes-persian-harder">What makes Persian harder</h2>
+<p>Before any graph is built, the text has to be split into words and tagged with parts of speech. Persian makes both steps harder in a few ways.</p>
+<p><strong>The half-space.</strong> Persian uses a zero-width non-joiner, the "half-space", inside words. <span lang="fa" dir="rtl">زبان‌ها</span> ("languages") is one word, written with a half-space between the stem and the plural suffix. Text from the web mixes half-spaces, real spaces, and no space at all, so the same word can appear in three spellings. A normalizer has to unify them before counting anything.</p>
+<p>The half-space also breaks ordinary string checks. Python's <code>str.isalnum()</code> returns <code>False</code> for a word that contains one. Until version 0.5.3, perke's candidate filter used that check, so TopicRank and MultipartiteRank quietly threw away every word written with a half-space. A reader on the <a href="https://discuss.huggingface.co/t/perke-v0-5-unsupervised-graph-based-persian-keyphrase-extraction-native-rtl-visualizations-static-hf-space-live-demo/193732">Hugging Face forum</a> found the bug. Fixing it raised the number of candidates on the sample text below from 55 to 83.</p>
+<p><strong>The Ezafe.</strong> Persian links a noun to its modifiers with a short "-e" sound, the Ezafe. It is usually not written at all. "The broad field of computer science" is <span lang="fa" dir="rtl">حوزه گسترده علوم رایانه</span>, literally "field-e broad-e sciences-e computer". To a program, those are four separate words with nothing visibly joining them. Yet that chain is exactly the kind of noun phrase a keyphrase should be.</p>
+<p>perke uses <a href="https://github.com/roshan-research/hazm">Hazm</a> for normalization, tokenization and tagging. Hazm's tagger marks every word that an Ezafe links to the next one. Here is its output for a shortened version of the first sentence of the sample text:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span lang="fa" dir="rtl">پردازش</span></td>
+<td><code>NOUN,EZ</code></td>
+<td>processing-e</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">زبان‌های</span></td>
+<td><code>NOUN,EZ</code></td>
+<td>languages-e</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">طبیعی</span></td>
+<td><code>ADJ</code></td>
+<td>natural</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">یکی</span></td>
+<td><code>NUM</code></td>
+<td>one</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">از</span></td>
+<td><code>ADP</code></td>
+<td>of</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">زیرشاخه‌های</span></td>
+<td><code>NOUN,EZ</code></td>
+<td>subfields-e</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">بااهمیت</span></td>
+<td><code>ADJ</code></td>
+<td>important</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">در</span></td>
+<td><code>ADP</code></td>
+<td>in</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">حوزه</span></td>
+<td><code>NOUN,EZ</code></td>
+<td>field-e</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">گسترده</span></td>
+<td><code>ADJ,EZ</code></td>
+<td>broad-e</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">علوم</span></td>
+<td><code>NOUN,EZ</code></td>
+<td>sciences-e</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">رایانه</span></td>
+<td><code>NOUN</code></td>
+<td>computer</td>
+</tr>
+<tr>
+<td><span lang="fa" dir="rtl">است</span></td>
+<td><code>VERB</code></td>
+<td>is</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>,EZ</code> suffix says "this phrase continues". A noun phrase runs until the first word without it. perke's default noun-phrase grammar uses these tags, which is how it can pull out "the broad field of computer science" as a single phrase.</p>
+<h2 id="the-pipeline">The pipeline</h2>
+<p>Every model in perke follows the same four steps:</p>
+<ol>
+<li><strong>Preprocess.</strong> Normalize the text, split it into sentences and words, tag parts of speech, and reduce words to stems or lemmas so that variants are counted together.</li>
+<li><strong>Select candidates.</strong> Keep sequences of nouns and adjectives (or, for PositionRank, phrases matched by the Ezafe-aware grammar). Everything else, such as verbs, prepositions and numbers, is dropped.</li>
+<li><strong>Weight candidates.</strong> Build a graph and run PageRank. This is where the five models differ.</li>
+<li><strong>Pick the best.</strong> Sort by score, optionally drop phrases contained in a better one, and return the top <em>n</em>.</li>
+</ol>
+<p>The five models are faithful implementations of well-known papers, adapted to Persian:</p>
+<ul>
+<li><strong>TextRank</strong> connects words that appear within 2 words of each other and ranks the words. A phrase scores the sum of its words.</li>
+<li><strong>SingleRank</strong> widens the window to 10 words and weights each edge by how often the two words co-occur.</li>
+<li><strong>TopicRank</strong> first groups candidates into topics, using hierarchical clustering on shared stems. It then ranks topics instead of words and returns the first phrase that appears from each topic.</li>
+<li><strong>PositionRank</strong> is SingleRank with a bias toward words that appear early in the document, because important ideas tend to come first.</li>
+<li><strong>MultipartiteRank</strong> keeps candidates as nodes but only connects candidates from different topics. It also boosts the first phrase of each topic, more so the earlier it appears.</li>
+</ul>
+<h2 id="what-the-output-looks-like">What the output looks like</h2>
+<p>Here is what two of the models return for the <a href="https://github.com/alirezatheh/perke/blob/main/examples/input.txt">sample paragraph</a>, a short text about natural language processing:</p>
+<pre><code class="language-python">import perke
+
+for model in [&quot;single_rank&quot;, &quot;multipartite_rank&quot;]:
+    result = perke.extract_keyphrases(&quot;examples/input.txt&quot;, model=model, top_n=6)
+    print(model, result.keyphrases)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>SingleRank</th>
+<th>MultipartiteRank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><span lang="fa" dir="rtl">کاربردهای پردازش زبان طبیعی</span><br><small>applications of natural language processing</small></td>
+<td><span lang="fa" dir="rtl">پردازش زبان‌های طبیعی</span><br><small>natural language processing</small></td>
+</tr>
+<tr>
+<td>2</td>
+<td><span lang="fa" dir="rtl">کاربردهای متنوع پردازش زبان‌های طبیعی</span><br><small>diverse applications of natural language processing</small></td>
+<td><span lang="fa" dir="rtl">حوزه گسترده علوم رایانه</span><br><small>broad field of computer science</small></td>
+</tr>
+<tr>
+<td>3</td>
+<td><span lang="fa" dir="rtl">پردازش زبان طبیعی</span><br><small>natural language processing</small></td>
+<td><span lang="fa" dir="rtl">زمینه درک زبان طبیعی</span><br><small>the field of natural language understanding</small></td>
+</tr>
+<tr>
+<td>4</td>
+<td><span lang="fa" dir="rtl">پردازش زبان‌های طبیعی عبارت</span><br><small>natural language processing "consists"</small></td>
+<td><span lang="fa" dir="rtl">رایانه</span><br><small>computer</small></td>
+</tr>
+<tr>
+<td>5</td>
+<td><span lang="fa" dir="rtl">کاربردهای گفتاری پردازش زبان</span><br><small>spoken applications of language processing</small></td>
+<td><span lang="fa" dir="rtl">طبیعی</span><br><small>natural</small></td>
+</tr>
+<tr>
+<td>6</td>
+<td><span lang="fa" dir="rtl">پردازش زبان‌های طبیعی</span><br><small>natural language processing (plural)</small></td>
+<td><span lang="fa" dir="rtl">زبان‌های</span><br><small>languages</small></td>
+</tr>
+</tbody>
+</table>
+<p>The two columns show the main trade-off between the model families.</p>
+<p><strong>SingleRank finds the main subject and repeats it.</strong> Five of its six phrases are variations on "natural language processing". That is correct, since the text is about NLP, but it is not very informative. TextRank and PositionRank behave the same way.</p>
+<p><strong>MultipartiteRank covers more ground.</strong> It only connects candidates from different topics, so variants of the same phrase can't boost each other. After the main subject, its list moves on to computer science and natural language understanding. As a summary of what the text mentions, that is more useful. TopicRank, which returns one phrase per topic, adds spoken language processing.</p>
+<p>Neither list is perfect, and the mistakes are instructive:</p>
+<ul>
+<li>SingleRank's 4th phrase ends with <span lang="fa" dir="rtl">عبارت</span>. It comes from <span lang="fa" dir="rtl">عبارت است از</span>, "consists of", where the tagger labeled <span lang="fa" dir="rtl">عبارت</span> as a noun. The candidate selector then glued it onto the noun phrase before it.</li>
+<li>MultipartiteRank returns the bare adjective <span lang="fa" dir="rtl">طبیعی</span>, "natural", and the bare noun <span lang="fa" dir="rtl">زبان‌های</span>, "languages". Both come from one spot in the source, <span lang="fa" dir="rtl">زبان‌های (طبیعی)</span>, where the brackets split one phrase into two one-word candidates. Because <span lang="fa" dir="rtl">طبیعی</span> appears earlier than the other phrases in its topic, MultipartiteRank boosts it as that topic's lead, ahead of the more useful <span lang="fa" dir="rtl">یک‌زبان طبیعی انسانی</span>, "a natural human language". You can see this in the graph further down, as topic T4.</li>
+</ul>
+<p>Both mistakes start before the ranking, in tagging and candidate selection. That is typical: with unsupervised extraction, the quality of the preprocessing matters as much as the choice of model.</p>
+<p>To compare all five models on your own text, <code>perke.compare_models</code> returns every model's scores, and <code>perke.plot_model_comparison</code> draws them as a heatmap:</p>
+<figure>
+<p><img alt="Heatmap comparing the normalized scores of the top keyphrases across perke's five models" src="/static/images/blog/perke-model-comparison.png" /></p>
+<figcaption>Normalized scores of the top phrases across the five models, for the same sample text.</figcaption>
+</figure>
+<h2 id="drawing-persian-in-charts">Drawing Persian in charts</h2>
+<p>Plotting Persian text turned out to be its own small project. Persian letters change shape depending on their neighbors, and the text runs right to left. A plain Matplotlib build draws each letter in its isolated form, left to right, so the words come out unreadable.</p>
+<p>The usual fix is to run every label through <code>arabic-reshaper</code>, which picks the joined letter forms, and <code>python-bidi</code>, which reverses the order for display. But some Matplotlib builds are linked with <code>libraqm</code> (HarfBuzz and FriBidi), which already shapes and reorders text correctly. Applying the fix on top of those builds reverses the text twice and breaks it again.</p>
+<p>perke checks which kind of Matplotlib it is running on and applies the fix only when it is needed. That is how it can offer six chart types, from ranked bar charts to topic networks to the original text with keyphrases highlighted, in both light and dark themes:</p>
+<figure>
+<p><img alt="A Persian paragraph with its top keyphrases highlighted in place" src="/static/images/blog/perke-highlights.png" /></p>
+<figcaption>MultipartiteRank's top keyphrases highlighted in the source text.</figcaption>
+</figure>
+<figure>
+<p><img alt="MultipartiteRank's graph of candidate phrases grouped into topics" src="/static/images/blog/perke-graph.png" /></p>
+<figcaption>The multipartite graph: candidate phrases grouped into topics, with edges only between topics.</figcaption>
+</figure>
+<h2 id="try-it">Try it</h2>
+<pre><code class="language-bash">pip install perke
+perke extract examples/input.txt --model multipartite_rank --top-n 10
+</code></pre>
+<p>The first run downloads Hazm's tagger model from Hugging Face and caches it. If you just want to see what it does, paste any Persian text into the <a href="https://perke-demo.streamlit.app">live demo</a> or browse the <a href="https://huggingface.co/spaces/alirezatheh/perke">Hugging Face Space</a>. The <a href="https://perke.readthedocs.io">documentation</a> covers the full API and every model's parameters.</p>
+<p>perke started as a port of the English library <a href="https://github.com/boudinfl/pke">pke</a> to Persian. The current version has a CLI, a one-call API and full test coverage. If you work with Persian text and it gets something wrong, I would like to see the example, so please open an <a href="https://github.com/alirezatheh/perke/issues">issue on GitHub</a>.</p>
+      </div>
+      <div class="author">
+        <img src="/static/images/headshot-gray.jpg" alt="" width="56" height="56">
+        <div>
+          <b>Alireza Hosseini</b>
+          <p>Senior Applied AI Engineer. Forecasting, LLM and ML systems in production, from supply-chain planning to payment fraud.</p>
+          <p class="author-links">
+            <a href="https://github.com/alirezatheh" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/alirezatheh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:alirezatheh@gmail.com">Email</a>
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>© Alireza Hosseini</span>
+    <div class="foot-links">
+      <a href="/feed.xml">RSS</a>
+      <a href="https://linkedin.com/in/alirezatheh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/alirezatheh" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
